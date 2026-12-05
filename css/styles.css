@@ -298,8 +298,7 @@ button:focus-visible {
 }
 .badge__icon { flex: none; }
 
-/* Default "Mono": Apple-like. White pill for wins with a gold trophy,
-   frosted outline pill for finalists. */
+/* White pill with a gold trophy for wins, frosted outline for finalists */
 .badge--first { background: #ffffff; color: var(--navy-badge); }
 .badge--first .badge__icon { color: #d9a520; }
 .badge--finalist {
@@ -307,24 +306,6 @@ button:focus-visible {
   color: #ffffff;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
 }
-
-/* "Metallic": brushed gold for wins, silver for finalists */
-[data-badges="metal"] .badge--first {
-  background: linear-gradient(135deg, #fff3c4 0%, #ecc65a 42%, #c3912c 100%);
-  color: #2b1d00;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 14px rgba(150, 105, 20, 0.35);
-}
-[data-badges="metal"] .badge--first .badge__icon { color: #5a3d00; }
-[data-badges="metal"] .badge--finalist {
-  background: linear-gradient(135deg, #ffffff 0%, #dfe6f0 50%, #b9c5d6 100%);
-  color: var(--navy-badge);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(5, 20, 60, 0.25);
-}
-
-/* "Classic": the original flat gold and white, no icon */
-[data-badges="classic"] .badge--first { background: var(--gold); color: var(--gold-ink); }
-[data-badges="classic"] .badge__icon { display: none; }
-[data-badges="classic"] .badge--finalist { background: rgba(255, 255, 255, 0.9); color: var(--navy-badge); box-shadow: none; }
 
 /* ==========================================================================
    Nav
@@ -969,26 +950,34 @@ button:focus-visible {
   position: fixed;
   inset: 0;
   z-index: 50;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  place-items: center;
-  padding: 64px 72px 20px;
-  background: rgba(3, 10, 30, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 72px;
+  /* Room reserved around the media: top/bottom for close button + caption */
+  --lb-v: 140px;
+  --lb-h: 160px;
+  background: rgba(3, 10, 30, 0.95);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s;
 }
 .lightbox.is-open { opacity: 1; visibility: visible; transition: opacity 0.35s var(--ease), visibility 0s; }
 .lightbox__stage {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+/* vh first as a fallback, then dvh (excludes phone browser toolbars) */
 .lightbox__media {
-  max-width: 100%;
-  max-height: 100%;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - var(--lb-h));
+  max-height: calc(100vh - var(--lb-v));
+  max-height: calc(100dvh - var(--lb-v));
+  object-fit: contain;
   border-radius: 14px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
   transform: scale(0.96);
@@ -996,7 +985,11 @@ button:focus-visible {
   transition: transform 0.45s var(--ease-out), opacity 0.35s var(--ease);
 }
 .lightbox__media.is-ready { transform: none; opacity: 1; }
-iframe.lightbox__media { width: min(100%, 1280px); aspect-ratio: 16 / 9; height: auto; border: 0; }
+iframe.lightbox__media {
+  width: min(calc(100vw - var(--lb-h)), calc((100dvh - var(--lb-v)) * 16 / 9), 1280px);
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
 .lightbox__bar {
   display: flex;
   align-items: center;
@@ -1030,41 +1023,10 @@ iframe.lightbox__media { width: min(100%, 1280px); aspect-ratio: 16 / 9; height:
 .lightbox__next { right: 14px; top: 50%; margin-top: -22px; }
 .lightbox__btn[hidden] { display: none; }
 @media (max-width: 720px) {
-  .lightbox { padding: 60px 12px 16px; }
+  .lightbox { padding: 0 12px; --lb-v: 170px; --lb-h: 24px; }
   .lightbox__prev, .lightbox__next { top: auto; bottom: 12px; margin: 0; }
   .lightbox__bar { padding: 14px 56px 0; font-size: 13px; }
 }
-
-/* ==========================================================================
-   Preview switcher (only visible with ?preview in the URL)
-   ========================================================================== */
-.preview-toggle {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--r-pill);
-  background: rgba(5, 12, 35, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-  font: 600 13px var(--font);
-}
-.preview-toggle span { padding: 0 8px 0 10px; color: var(--text-meta); }
-.preview-toggle button {
-  padding: 8px 14px;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: transparent;
-  color: #ffffff;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
-}
-.preview-toggle button[aria-pressed="true"] { background: #ffffff; color: var(--navy-ink); }
 
 /* ==========================================================================
    Scroll reveal (only when JS is running), and reduced motion

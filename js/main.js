@@ -209,35 +209,4 @@
     touchX = null;
   });
 
-  // ---------------------------------------------------------------
-  // 4. Badge style preview. Only appears when the URL contains
-  //    ?preview; normal visitors always get the default ("mono").
-  // ---------------------------------------------------------------
-  if (new URLSearchParams(location.search).has("preview")) {
-    var KEY = "badge-preview";
-    var styles = [["mono", "Mono"], ["metal", "Metallic"], ["classic", "Previous"]];
-    var bar = document.createElement("div");
-    bar.className = "preview-toggle";
-    bar.setAttribute("role", "group");
-    bar.setAttribute("aria-label", "Badge style preview");
-    bar.innerHTML = "<span>Badges</span>" + styles.map(function (st) {
-      return '<button type="button" data-style="' + st[0] + '">' + st[1] + "</button>";
-    }).join("");
-    document.body.appendChild(bar);
-
-    function apply(style) {
-      if (style === "mono") delete root.dataset.badges; else root.dataset.badges = style;
-      bar.querySelectorAll("button").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.dataset.style === style));
-      });
-      try { localStorage.setItem(KEY, style); } catch (e) {}
-    }
-    var saved = "mono";
-    try { saved = localStorage.getItem(KEY) || "mono"; } catch (e) {}
-    apply(saved);
-    bar.addEventListener("click", function (e) {
-      var b = e.target.closest("button");
-      if (b) apply(b.dataset.style);
-    });
-  }
 })();
