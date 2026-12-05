@@ -1,0 +1,14 @@
+# Local-only working files (never published: GitHub Pages serves this repo's root)
+CLAUDE.md
+.claude/
+
+# Full-quality originals and design source, kept on this machine only
+Content/
+Asset/
+design-reference/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
