@@ -166,6 +166,26 @@ button:focus-visible {
 }
 
 .meta { font-size: 13px; color: var(--text-meta); }
+
+/* Project headers: type tag + date, larger than .meta */
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-meta);
+}
+.kicker__tag {
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
 .tech { font-size: 13px; line-height: 1.6; color: var(--text-accent); }
 
 /* ---------- Surfaces ---------- */
@@ -267,14 +287,44 @@ button:focus-visible {
 
 .badge {
   align-self: flex-start;
-  padding: 4px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
   border-radius: var(--r-pill);
   font-size: 12px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--navy-badge);
+  letter-spacing: 0.01em;
 }
-.badge--gold { background: var(--gold); color: var(--gold-ink); }
+.badge__icon { flex: none; }
+
+/* Default "Mono": Apple-like. White pill for wins with a gold trophy,
+   frosted outline pill for finalists. */
+.badge--first { background: #ffffff; color: var(--navy-badge); }
+.badge--first .badge__icon { color: #d9a520; }
+.badge--finalist {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+/* "Metallic": brushed gold for wins, silver for finalists */
+[data-badges="metal"] .badge--first {
+  background: linear-gradient(135deg, #fff3c4 0%, #ecc65a 42%, #c3912c 100%);
+  color: #2b1d00;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 14px rgba(150, 105, 20, 0.35);
+}
+[data-badges="metal"] .badge--first .badge__icon { color: #5a3d00; }
+[data-badges="metal"] .badge--finalist {
+  background: linear-gradient(135deg, #ffffff 0%, #dfe6f0 50%, #b9c5d6 100%);
+  color: var(--navy-badge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(5, 20, 60, 0.25);
+}
+
+/* "Classic": the original flat gold and white, no icon */
+[data-badges="classic"] .badge--first { background: var(--gold); color: var(--gold-ink); }
+[data-badges="classic"] .badge__icon { display: none; }
+[data-badges="classic"] .badge--finalist { background: rgba(255, 255, 255, 0.9); color: var(--navy-badge); box-shadow: none; }
 
 /* ==========================================================================
    Nav
@@ -633,7 +683,6 @@ button:focus-visible {
 }
 .hack__phones img { width: 130px; height: auto; object-fit: cover; border-radius: 16px 16px 0 0; }
 .hack__body { padding: 28px 32px; display: flex; flex-direction: column; gap: 8px; }
-.hack__body .meta { color: var(--text-accent); }
 .hack__body h4 { font-size: 22px; font-weight: 600; }
 
 /* ==========================================================================
@@ -643,9 +692,6 @@ button:focus-visible {
   overflow: hidden;
   border-radius: var(--r-md);
 }
-.award__photo,
-.hack__img,
-.award__thumbs img { transition: transform 0.9s var(--ease-out); }
 .award__photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .award__thumbs {
   display: grid;
@@ -763,9 +809,8 @@ button:focus-visible {
     border-color: rgba(255, 255, 255, 0.34);
     box-shadow: 0 28px 60px rgba(5, 20, 60, 0.32);
   }
-  .award:hover .award__photo,
-  .hack:hover .hack__img { transform: scale(1.04); }
-  .award__thumbs img:hover { transform: scale(1.06); }
+  .zoom:hover img { transform: scale(1.045); }
+  .zoom:hover::after { opacity: 1; transform: none; }
 }
 
 /* ==========================================================================
@@ -851,6 +896,10 @@ button:focus-visible {
 /* ==========================================================================
    Small screens
    ========================================================================== */
+@media (max-width: 600px) {
+  .about__portrait { margin-inline: auto; }
+}
+
 @media (max-width: 560px) {
   :root { --gutter: 16px; }
   .about__body,
@@ -878,15 +927,118 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   Layout preview (only visible with ?preview in the URL)
+   Clickable images
    ========================================================================== */
-.layout-wide {
-  --container: 1600px;
-  --container-wide: 1600px;
-  --gutter: clamp(24px, 4vw, 64px);
+.zoom {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.zoom img { transition: transform 0.9s var(--ease-out); }
+/* Expand hint in the corner: on hover for mouse users, always for touch */
+.zoom::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(5, 15, 40, 0.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3E%3Cpath fill-rule='evenodd' d='M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707'/%3E%3C/svg%3E") center / 14px no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.3s var(--ease), transform 0.4s var(--ease-out);
+  pointer-events: none;
+}
+.zoom--sm::after { top: 6px; right: 6px; width: 24px; height: 24px; background-size: 11px; }
+@media (hover: none) { .zoom::after { opacity: 0.9; transform: none; } .zoom--sm::after { display: none; } }
+
+/* Match each image's own rounding so the hover zoom stays inside it */
+.feature__media .zoom { border-radius: 12px; }
+.feature__media > .zoom { border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+.feature__main { box-shadow: none; }
+.award__thumbs .zoom { border-radius: 10px; }
+.hack__phones .zoom { border-radius: 16px 16px 0 0; }
+
+/* ==========================================================================
+   Lightbox
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  padding: 64px 72px 20px;
+  background: rgba(3, 10, 30, 0.9);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; transition: opacity 0.35s var(--ease), visibility 0s; }
+.lightbox__stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.lightbox__media {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  transform: scale(0.96);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-out), opacity 0.35s var(--ease);
+}
+.lightbox__media.is-ready { transform: none; opacity: 1; }
+iframe.lightbox__media { width: min(100%, 1280px); aspect-ratio: 16 / 9; height: auto; border: 0; }
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 900px;
+  padding-top: 14px;
+  color: var(--text-soft);
+  font-size: 14px;
+  text-align: center;
+}
+.lightbox__count { flex: none; color: var(--text-meta); font-variant-numeric: tabular-nums; }
+.lightbox__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), transform 0.4s var(--ease-out);
+}
+.lightbox__btn:hover { background: rgba(255, 255, 255, 0.26); transform: scale(1.06); }
+.lightbox__btn svg { width: 18px; height: 18px; }
+.lightbox__close { top: 14px; right: 14px; }
+.lightbox__prev { left: 14px; top: 50%; margin-top: -22px; }
+.lightbox__next { right: 14px; top: 50%; margin-top: -22px; }
+.lightbox__btn[hidden] { display: none; }
+@media (max-width: 720px) {
+  .lightbox { padding: 60px 12px 16px; }
+  .lightbox__prev, .lightbox__next { top: auto; bottom: 12px; margin: 0; }
+  .lightbox__bar { padding: 14px 56px 0; font-size: 13px; }
 }
 
-.layout-toggle {
+/* ==========================================================================
+   Preview switcher (only visible with ?preview in the URL)
+   ========================================================================== */
+.preview-toggle {
   position: fixed;
   right: 20px;
   bottom: 20px;
@@ -896,13 +1048,13 @@ button:focus-visible {
   gap: 4px;
   padding: 4px;
   border-radius: var(--r-pill);
-  background: rgba(5, 12, 35, 0.88);
+  background: rgba(5, 12, 35, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
   font: 600 13px var(--font);
 }
-.layout-toggle span { padding: 0 8px 0 10px; color: var(--text-meta); }
-.layout-toggle button {
+.preview-toggle span { padding: 0 8px 0 10px; color: var(--text-meta); }
+.preview-toggle button {
   padding: 8px 14px;
   border: 0;
   border-radius: var(--r-pill);
@@ -912,7 +1064,7 @@ button:focus-visible {
   cursor: pointer;
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
-.layout-toggle button[aria-pressed="true"] { background: #ffffff; color: var(--navy-ink); }
+.preview-toggle button[aria-pressed="true"] { background: #ffffff; color: var(--navy-ink); }
 
 /* ==========================================================================
    Scroll reveal (only when JS is running), and reduced motion
