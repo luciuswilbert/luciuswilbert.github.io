@@ -156,13 +156,13 @@ button:focus-visible {
 
 .section-title--roomy { margin-bottom: 48px; }
 
-/* Small uppercase label inside a card */
+/* Title inside a panel ("About me", "Skills"): same scale as project titles */
 .label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: clamp(26px, 2.6vw, 32px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
 }
 
 .meta { font-size: 13px; color: var(--text-meta); }
@@ -253,6 +253,17 @@ button:focus-visible {
   background: var(--panel-bg);
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
+
+/* Compact buttons inside cards (project links). Doubled class so the
+   phone-width .btn padding override does not apply to them. */
+.btn.btn--sm {
+  min-height: 40px;
+  padding: 0 18px;
+  gap: 7px;
+  font-size: 14px;
+}
+.btn--sm .btn__icon { width: 15px; height: 15px; }
+.btn--sm .arrow { margin-left: -1px; }
 
 .btn__icon { width: 18px; height: 18px; flex: none; }
 .btn__arrow { flex: none; margin-right: -4px; transition: transform 0.4s var(--ease-out); }
@@ -487,7 +498,7 @@ button:focus-visible {
   gap: 24px 32px;
 }
 .skills__group { display: flex; flex-direction: column; gap: 10px; }
-.skills__group h3 { font-size: 16px; font-weight: 600; }
+.skills__group h3 { font-size: 18px; font-weight: 600; }
 
 /* ==========================================================================
    Experience timeline
@@ -641,30 +652,43 @@ button:focus-visible {
 .project h3 { font-size: 26px; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; }
 .project__desc { font-size: 15px; line-height: 1.6; color: var(--text-soft); }
 
-.subheading {
-  margin-top: 24px;
-  font-size: 22px;
-  font-weight: 500;
-  text-shadow: 0 1px 16px rgba(10, 40, 120, 0.4);
-}
 
 .hack {
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
-.hack__img { width: 100%; height: auto; object-fit: cover; }
-.hack__phones {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 16px;
-  padding: 28px 28px 0;
-  background: linear-gradient(160deg, rgba(240, 200, 80, 0.35), rgba(240, 200, 80, 0.08));
+/* Every hackathon card leads with a 16:9 image so the row lines up */
+.hack__img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.hack__img--top { object-position: top; }
+/* Extra screens under the cover image (iPocket), like the award thumbnails */
+.hack__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px 0;
 }
-.hack__phones img { width: 130px; height: auto; object-fit: cover; border-radius: 16px 16px 0 0; }
-.hack__body { padding: 28px 32px; display: flex; flex-direction: column; gap: 8px; }
-.hack__body h4 { font-size: 22px; font-weight: 600; }
+.hack__thumbs img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+}
+.hack__body { flex: 1; padding: 28px 32px; display: flex; flex-direction: column; gap: 8px; }
+
+/* Demo / code links at the foot of a project card. margin-top: auto keeps
+   them level across cards of different text lengths. */
+.plinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.feature .plinks { margin-top: 4px; padding-top: 0; }
+.hacks { --min: 300px; }
+.hack__body h3 { font-size: 22px; font-weight: 600; }
 
 /* ==========================================================================
    Awards
@@ -916,6 +940,8 @@ button:focus-visible {
   overflow: hidden;
   cursor: zoom-in;
 }
+/* Gallery-only links (extra screens for the viewer) take no space */
+.zoom[hidden] { display: none; }
 .zoom img { transition: transform 0.9s var(--ease-out); }
 /* Expand hint in the corner: on hover for mouse users, always for touch */
 .zoom::after {
@@ -941,7 +967,22 @@ button:focus-visible {
 .feature__media > .zoom { border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
 .feature__main { box-shadow: none; }
 .award__thumbs .zoom { border-radius: 10px; }
-.hack__phones .zoom { border-radius: 16px 16px 0 0; }
+.hack__thumbs .zoom { border-radius: 10px; }
+
+/* "+5" pill on the last visible thumbnail of a larger gallery */
+.zoom__more {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  background: rgba(5, 15, 40, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
 
 /* ==========================================================================
    Lightbox
@@ -985,6 +1026,7 @@ button:focus-visible {
   transition: transform 0.45s var(--ease-out), opacity 0.35s var(--ease);
 }
 .lightbox__media.is-ready { transform: none; opacity: 1; }
+video.lightbox__media { background: #000; }
 iframe.lightbox__media {
   width: min(calc(100vw - var(--lb-h)), calc((100dvh - var(--lb-v)) * 16 / 9), 1280px);
   aspect-ratio: 16 / 9;

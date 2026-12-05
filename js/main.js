@@ -93,8 +93,11 @@
   // 3. Lightbox for project and award images.
   //    Any <a class="zoom" href="..." data-gallery="g1"> opens here;
   //    links in the same data-gallery become one swipeable set.
-  //    Images by default; a link to .mp4/.webm plays as video, and
-  //    data-type="youtube" with an embed URL plays as a YouTube video.
+  //    Images by default; a link to .mp4/.webm plays as video (with an
+  //    optional data-poster), and data-type="youtube" or "embed" with an
+  //    embed URL (YouTube, Google Drive /preview) plays in an iframe.
+  //    Buttons use data-view instead of .zoom; with a data-gallery they
+  //    open that gallery at the image with the same href.
   // ---------------------------------------------------------------
   var ICON_CLOSE = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>', ICON_PREV = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/></svg>', ICON_NEXT = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg>';
   var box = document.createElement("div");
@@ -137,9 +140,10 @@
     if (type === "video") {
       el = document.createElement("video");
       el.controls = true; el.autoplay = true; el.playsInline = true;
+      if (link.dataset.poster) el.poster = link.dataset.poster;
       el.src = href;
       el.addEventListener("loadeddata", function () { el.classList.add("is-ready"); });
-    } else if (type === "youtube") {
+    } else if (type === "youtube" || type === "embed") {
       el = document.createElement("iframe");
       el.src = href; el.title = captionFor(link);
       el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
@@ -163,7 +167,12 @@
     var group = link.dataset.gallery;
     set = group ? Array.prototype.slice.call(document.querySelectorAll('.zoom[data-gallery="' + group + '"]')) : [link];
     opener = link;
-    show(set.indexOf(link));
+    var start = set.indexOf(link);
+    if (start < 0) { // a button: start at the gallery image it points to
+      for (var i = 0; i < set.length; i++) if (set[i].getAttribute("href") === link.getAttribute("href")) { start = i; break; }
+      if (start < 0) { set = [link]; start = 0; }
+    }
+    show(start);
     box.classList.add("is-open");
     root.style.overflow = "hidden";
     box.querySelector(".lightbox__close").focus();
@@ -177,7 +186,7 @@
   }
 
   document.addEventListener("click", function (e) {
-    var link = e.target.closest("a.zoom");
+    var link = e.target.closest("a.zoom, a[data-view]");
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     open(link);

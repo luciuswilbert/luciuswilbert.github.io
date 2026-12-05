@@ -25,9 +25,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="preload" href="assets/page-bg.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="css/styles.css?v=6">
+<link rel="stylesheet" href="css/styles.css?v=10">
 <script>document.documentElement.classList.add("js")</script>
-<script src="js/main.js?v=6" defer></script>
+<script src="js/main.js?v=9" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -172,6 +172,9 @@
 </section>
 
 <!-- ============ Projects ============ -->
+<!-- Each card shows only the links it has: "Watch demo" opens in the
+     viewer (mp4, YouTube or Drive), "Code" opens GitHub in a new tab.
+     Hidden .zoom links add extra screens to a card's viewer gallery. -->
 <section id="projects" class="section">
   <div class="container stack stack--20">
     <div class="projects__head">
@@ -188,13 +191,22 @@
         <h3>AI-Powered Cloud Drive with Multimodal Search &amp; Chatbot</h3>
         <p>Multimodal RAG with fast semantic search and a deeper mode using query expansion, reranking and a Neo4j knowledge graph. Upload anything, then search it or chat with it.</p>
         <p class="tech">Amazon Bedrock · Qdrant · Neo4j · Lambda · API Gateway · Cognito · S3 · DynamoDB · EC2</p>
+        <div class="plinks">
+          <a class="btn btn--white btn--sm" href="assets/video/fyp-demo.mp4" data-view data-poster="assets/video/fyp-demo-poster.webp" data-caption="AI-Powered Cloud Drive: demo walkthrough (4:43)"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.7v10.6a.8.8 0 0 0 1.2.68l8.3-5.3a.8.8 0 0 0 0-1.36L5.7 2.02a.8.8 0 0 0-1.2.68"/></svg>Watch demo</a>
+          <a class="btn btn--ghost btn--sm" href="assets/full/pj-vestras-library.webp" data-view data-gallery="g1"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5z"/></svg>All 8 screens</a>
+        </div>
       </div>
       <div class="feature__media">
         <a class="zoom" href="assets/full/pj-vestras-library.webp" data-gallery="g1" aria-label="View larger: Cloud Drive library view with files and images"><img class="feature__main" src="assets/pj-vestras-library.webp" width="1400" height="634" loading="lazy" alt="Cloud Drive library view with files and images"></a>
         <div class="feature__pair">
           <a class="zoom" href="assets/full/pj-vestras-chat.webp" data-gallery="g1" aria-label="View larger: Chat with Files answering a question about an image"><img src="assets/pj-vestras-chat.webp" width="1000" height="454" loading="lazy" alt="Chat with Files answering a question about an image"></a>
-          <a class="zoom" href="assets/full/pj-vestras-dash.webp" data-gallery="g1" aria-label="View larger: Storage dashboard with file type breakdown"><img src="assets/pj-vestras-dash.webp" width="1000" height="453" loading="lazy" alt="Storage dashboard with file type breakdown"></a>
+          <a class="zoom" href="assets/full/pj-vestras-dash.webp" data-gallery="g1" aria-label="View all 8 screens, starting with the storage dashboard"><img src="assets/pj-vestras-dash.webp" width="1000" height="453" loading="lazy" alt="Storage dashboard with file type breakdown"><span class="zoom__more" aria-hidden="true">+5</span></a>
         </div>
+        <a class="zoom" hidden href="assets/full/pj-vestras-search.webp" data-gallery="g1" data-caption="Semantic search: “dogs” finds the right photo by its content"></a>
+        <a class="zoom" hidden href="assets/full/pj-vestras-upload.webp" data-gallery="g1" data-caption="Upload: drag and drop files for analysis"></a>
+        <a class="zoom" hidden href="assets/full/pj-vestras-queue.webp" data-gallery="g1" data-caption="Upload queue with processing status"></a>
+        <a class="zoom" hidden href="assets/full/pj-vestras-starred.webp" data-gallery="g1" data-caption="Starred files"></a>
+        <a class="zoom" hidden href="assets/full/pj-vestras-signin.webp" data-gallery="g1" data-caption="Sign-in with email or Google (Amazon Cognito)"></a>
       </div>
     </article>
 
@@ -204,34 +216,63 @@
         <h3>Customer Service Agent for E-Commerce</h3>
         <p class="project__desc">An agentic workflow that decides whether to answer, open a ticket, escalate, or start a refund or replacement, with tool-based lookups and a Nova Sonic voice interface.</p>
         <p class="tech">AWS Bedrock · Agentic AI · Nova Sonic</p>
+        <div class="plinks">
+          <a class="btn btn--ghost btn--sm" href="https://github.com/luciuswilbert/Customer_Service_Agents" target="_blank" rel="noopener" aria-label="Customer Service Agent source code on GitHub (opens in a new tab)"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>Code <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
       </article>
       <article class="project card">
         <p class="kicker"><span>Dec 2025 – Feb 2026</span></p>
         <h3>Store Sales Forecasting &amp; MLOps Pipeline</h3>
         <p class="project__desc">Time-series forecasting for grocery sales with a CatBoost, XGBoost and LightGBM ensemble, MLflow tracking, Optuna tuning and a Streamlit “what-if” dashboard.</p>
         <p class="tech">MLflow · Optuna · Streamlit · AWS EC2 · S3</p>
+        <div class="plinks">
+          <a class="btn btn--ghost btn--sm" href="https://github.com/luciuswilbert/store-sales-forecasting" target="_blank" rel="noopener" aria-label="Store Sales Forecasting source code on GitHub (opens in a new tab)"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>Code <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
       </article>
     </div>
 
-    <h3 class="subheading">Built at hackathons</h3>
-    <div class="grid-auto reveal">
+    <div class="grid-auto hacks reveal">
       <article class="hack card">
         <a class="zoom" href="assets/full/pj-langhub.webp" data-gallery="g2" aria-label="View larger: LangHub home screen, Learn Your Heritage"><img class="hack__img" src="assets/pj-langhub.webp" width="1200" height="544" loading="lazy" alt="LangHub home screen, Learn Your Heritage"></a>
+        <a class="zoom" hidden href="assets/full/pj-langhub-cantonese.webp" data-gallery="g2" data-caption="LangHub: Cantonese heritage lesson"></a>
         <div class="hack__body">
           <p class="kicker"><span class="kicker__tag">AWS CendekiAwan 2026</span><span>1st Place</span></p>
-          <h4>LangHub</h4>
+          <h3>LangHub</h3>
           <p class="project__desc">A gamified AI roleplay tutor that helps preserve local dialects, built on Amazon Bedrock, OpenSearch RAG and voice services.</p>
+          <div class="plinks">
+            <a class="btn btn--white btn--sm" href="https://drive.google.com/file/d/13PkCrfu7bkd1K8LXPVXusYumGvJ2MVBq/preview" data-view data-type="embed" data-caption="LangHub: final demo"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.7v10.6a.8.8 0 0 0 1.2.68l8.3-5.3a.8.8 0 0 0 0-1.36L5.7 2.02a.8.8 0 0 0-1.2.68"/></svg>Final demo</a>
+            <a class="btn btn--ghost btn--sm" href="https://drive.google.com/file/d/1tVYfa-gR6zqAE6qbUZF8ye97zxqYJpHt/preview" data-view data-type="embed" data-caption="LangHub: preliminary demo"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.7v10.6a.8.8 0 0 0 1.2.68l8.3-5.3a.8.8 0 0 0 0-1.36L5.7 2.02a.8.8 0 0 0-1.2.68"/></svg>Early demo</a>
+            <a class="btn btn--ghost btn--sm" href="https://www.canva.com/design/DAHKGK7lzxs/HWV57465PU2FXVt2MhEgNQ/view" target="_blank" rel="noopener" aria-label="LangHub presentation slides on Canva (opens in a new tab)"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.5A.5.5 0 0 1 .5 1h15a.5.5 0 0 1 0 1H15v8.5a1.5 1.5 0 0 1-1.5 1.5H9.2l1.75 2.63a.5.5 0 1 1-.83.55L8.6 12h-1.2l-1.52 2.28a.5.5 0 1 1-.83-.55L6.8 12H2.5A1.5 1.5 0 0 1 1 10.5V2H.5a.5.5 0 0 1-.5-.5m2 .5v8.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V2zm2.5 6a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0v-1a.5.5 0 0 1 .5-.5m3-2a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0v-3a.5.5 0 0 1 .5-.5m3-2a.5.5 0 0 1 .5.5v5a.5.5 0 0 1-1 0v-5a.5.5 0 0 1 .5-.5"/></svg>Slides <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost btn--sm" href="https://github.com/TanWaiKen/Langhub" target="_blank" rel="noopener" aria-label="LangHub source code on GitHub (opens in a new tab)"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>Code <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
       <article class="hack card">
-        <div class="hack__phones">
-          <a class="zoom" href="assets/full/pj-ipocket-ocr.webp" data-gallery="g3" aria-label="View larger: iPocket OCR receipt scanning screen"><img src="assets/pj-ipocket-ocr.webp" width="367" height="776" loading="lazy" alt="iPocket OCR receipt scanning screen"></a>
-          <a class="zoom" href="assets/full/pj-ipocket-profile.webp" data-gallery="g3" aria-label="View larger: iPocket profile screen"><img src="assets/pj-ipocket-profile.webp" width="191" height="416" loading="lazy" alt="iPocket profile screen"></a>
+        <a class="zoom" href="assets/full/pj-ipocket-cover.webp" data-gallery="g3" aria-label="View larger: iPocket cover, your daily AI guide to smarter spending and saving"><img class="hack__img" src="assets/pj-ipocket-cover.webp" width="800" height="448" loading="lazy" alt="iPocket cover: your daily AI guide to smarter spending and saving"></a>
+        <div class="hack__thumbs">
+          <a class="zoom zoom--sm" href="assets/full/pj-ipocket-ocr.webp" data-gallery="g3" aria-label="View larger: iPocket receipt OCR screen"><img src="assets/pj-ipocket-ocr.webp" width="240" height="515" loading="lazy" alt="iPocket receipt OCR screen"></a>
+          <a class="zoom zoom--sm" href="assets/full/pj-ipocket-profile.webp" data-gallery="g3" aria-label="View larger: iPocket profile screen"><img src="assets/pj-ipocket-profile.webp" width="240" height="515" loading="lazy" alt="iPocket profile screen"></a>
+          <a class="zoom zoom--sm" href="assets/full/pj-ipocket-account.webp" data-gallery="g3" aria-label="View larger: iPocket account info screen"><img src="assets/pj-ipocket-account.webp" width="240" height="515" loading="lazy" alt="iPocket account info screen"></a>
+          <a class="zoom zoom--sm" href="assets/full/pj-ipocket-account-edit.webp" data-gallery="g3" aria-label="View larger: iPocket edit account screen"><img src="assets/pj-ipocket-account-edit.webp" width="240" height="515" loading="lazy" alt="iPocket edit account screen"></a>
         </div>
         <div class="hack__body">
           <p class="kicker"><span class="kicker__tag">KitaHack 2025</span><span>Top 10 of 600+</span></p>
-          <h4>iPocket</h4>
+          <h3>iPocket</h3>
           <p class="project__desc">An AI-powered expense app with receipt OCR. I led a team of three to build it.</p>
+          <div class="plinks">
+            <a class="btn btn--white btn--sm" href="https://www.youtube-nocookie.com/embed/5iZwj2Hx-QU?autoplay=1&amp;rel=0" data-view data-type="youtube" data-caption="iPocket: KitaHack 2025 demo"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.7v10.6a.8.8 0 0 0 1.2.68l8.3-5.3a.8.8 0 0 0 0-1.36L5.7 2.02a.8.8 0 0 0-1.2.68"/></svg>Watch demo</a>
+            <a class="btn btn--ghost btn--sm" href="https://github.com/luciuswilbert/iPocket" target="_blank" rel="noopener" aria-label="iPocket source code on GitHub (opens in a new tab)"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>Code <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="hack card">
+        <a class="zoom" href="assets/full/pj-yumesession.webp" aria-label="View larger: Yumesession desktop app with live transcript, AI assistant and meeting notes"><img class="hack__img hack__img--top" src="assets/pj-yumesession.webp" width="800" height="622" loading="lazy" alt="Yumesession desktop app with live transcript, AI assistant and meeting notes"></a>
+        <div class="hack__body">
+          <h3>Yumesession AI</h3>
+          <p class="project__desc">A two-part AI productivity suite: a browser extension that captures from the web, connected to a desktop app that runs AI workflows locally.</p>
+          <div class="plinks">
+            <a class="btn btn--ghost btn--sm" href="https://github.com/DreamerChaserHAH/yumesession-desktop" target="_blank" rel="noopener" aria-label="Yumesession desktop app source code on GitHub (opens in a new tab)"><svg class="btn__icon" width="18" height="18" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>Code <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
     </div>
